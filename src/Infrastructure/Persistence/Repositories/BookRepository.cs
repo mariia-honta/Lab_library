@@ -13,7 +13,7 @@ public class BookRepository(ApplicationDbContext context) : IBookRepository, IBo
         var query = context.Books.AsNoTracking().AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(author))
-            query = query.Where(x => x.Author.Contains(author));
+            query = query.Where(x => x.Author.ToLower().Contains(author.ToLower()));
 
         if (genre.HasValue)
             query = query.Where(x => x.Genre.Equals(genre.Value));
