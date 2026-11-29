@@ -1,4 +1,6 @@
-﻿namespace Domain.Genres;
+﻿using Domain.Books;
+
+namespace Domain.Genres;
 
 public class Genre
 {
@@ -6,6 +8,8 @@ public class Genre
     public string Name { get; private set; }
     public DateTime CreatedAt { get; }
     public DateTime? UpdatedAt { get; private set; }
+    
+    public ICollection<BookGenre> BookGenres { get; } = new List<BookGenre>();
     
     private Genre (GenreId id, string name, DateTime createdAt, DateTime? updatedAt) 
         => (Id, Name, CreatedAt, UpdatedAt) = (id, name, createdAt, updatedAt);
