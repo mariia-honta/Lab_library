@@ -1,0 +1,20 @@
+﻿namespace Domain.Authors;
+
+public class Author
+{
+    public AuthorId Id { get; }
+    public string FullName { get; private set; }
+    public string? Country { get; private set; }
+    public int? BirthYear { get; private set; }
+    public DateTime CreatedAt { get; }
+    public DateTime? UpdatedAt { get; private set; }
+
+    private Author(AuthorId id, string fullName, string? country, int? birthYear, DateTime createdAt, DateTime? updatedAt)
+        => (Id, FullName, Country, BirthYear, CreatedAt, UpdatedAt) = (id, fullName, country, birthYear, createdAt, updatedAt);
+
+    public static Author New(AuthorId id, string fullName, string? country, int? birthYear)
+        => new(id, fullName, country, birthYear, DateTime.UtcNow, null);
+
+    public void UpdateDetails(string fullName, string? country, int? birthYear)
+    => (FullName,Country,BirthYear,UpdatedAt) = (fullName, country, birthYear, DateTime.UtcNow);
+}
