@@ -17,8 +17,11 @@ public class Author
         => (Id, FullName, Country, BirthYear, CreatedAt, UpdatedAt) = (id, fullName, country, birthYear, createdAt, updatedAt);
 
     public static Author New(AuthorId id, string fullName, string? country, int? birthYear)
-        => new(id, fullName, country, birthYear, DateTime.UtcNow, null);
+        => new(id, fullName, NormalizeCountry(country), birthYear, DateTime.UtcNow, null);
 
     public void UpdateDetails(string fullName, string? country, int? birthYear)
-    => (FullName,Country,BirthYear,UpdatedAt) = (fullName, country, birthYear, DateTime.UtcNow);
+    => (FullName,Country,BirthYear,UpdatedAt) = (fullName, NormalizeCountry(country), birthYear, DateTime.UtcNow);
+    
+    private static string? NormalizeCountry(string? country)
+        => string.IsNullOrWhiteSpace(country) ? null : country.Trim();
 }
