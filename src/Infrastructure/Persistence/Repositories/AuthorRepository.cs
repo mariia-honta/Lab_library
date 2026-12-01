@@ -17,6 +17,11 @@ public class AuthorRepository(ApplicationDbContext context) : IAuthorRepository,
     {
         var entity = await context.Authors.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
         return entity ?? Option<Author>.None;
+    } 
+    
+    public async Task<IReadOnlyList<Author>> GetByIds(IReadOnlyCollection<AuthorId> ids, CancellationToken cancellationToken)
+    {
+        return await context.Authors.Where(x => ids.Contains(x.Id)).ToListAsync(cancellationToken);
     }
 
     public async Task<bool> HasBooks(AuthorId id, CancellationToken cancellationToken)

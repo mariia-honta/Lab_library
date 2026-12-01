@@ -6,6 +6,7 @@ namespace Application.Common.Interfaces.Repositories;
 public interface IGenreRepository
 {
     Task<Option<Genre>> GetById(GenreId id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<Genre>> GetByIds(IReadOnlyCollection<GenreId> ids, CancellationToken cancellationToken);
     Task<Option<Genre>> GetByName(string name, CancellationToken cancellationToken);
     Task<bool> HasBooks(GenreId id, CancellationToken cancellationToken);
     Task<Genre> Add(Genre genre, CancellationToken cancellationToken);

@@ -10,12 +10,21 @@ public class BookRepository(ApplicationDbContext context) : IBookRepository, IBo
 {
     public async Task<IReadOnlyList<Book>> GetAll(CancellationToken cancellationToken)
     {
-        return await context.Books.AsNoTracking().ToListAsync(cancellationToken);
+        return await WithRelations(context.Books.AsNoTracking()).ToListAsync(cancellationToken);
     }
+    
     public async Task<Option<Book>> GetById(BookId id, CancellationToken cancellationToken)
     {
-        var entity = await context.Books
+        var entity = await WithRelations(context.Books)
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        return entity ?? Option<Book>.None;
+    }
+    
+    public async Task<Option<Book>> GetByTitle(string title, CancellationToken cancellationToken)
+    {
+        var entity = await context.Books
+            .FirstOrDefaultAsync(x => x.Title.ToLower() == title.ToLower(), cancellationToken);
+
         return entity ?? Option<Book>.None;
     }
     
@@ -38,4 +47,11 @@ public class BookRepository(ApplicationDbContext context) : IBookRepository, IBo
         context.Books.Remove(book);
         await context.SaveChangesAsync(cancellationToken);
     }
+    
+    private static IQueryable<Book> WithRelations(IQueryable<Book> query)
+        => query
+            .Include(x => x.Publisher)
+            .Include(x => x.BookGenres).ThenInclude(x => x.Genre)
+            .Include(x => x.BookAuthors).ThenInclude(x => x.Author)
+            .AsSplitQuery();
 }

@@ -18,7 +18,12 @@ public class GenreRepository(ApplicationDbContext context) : IGenreRepository, I
         var entity = await context.Genres.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
         return entity ?? Option<Genre>.None;
     }
-
+    
+    public async Task<IReadOnlyList<Genre>> GetByIds(IReadOnlyCollection<GenreId> ids, CancellationToken cancellationToken)
+    {
+        return await context.Genres.Where(x => ids.Contains(x.Id)).ToListAsync(cancellationToken);
+    }
+    
     public async Task<Option<Genre>> GetByName(string name, CancellationToken cancellationToken)
     {
         var entity = await context.Genres.FirstOrDefaultAsync( x => x.Name.ToLower() == name.ToLower(), cancellationToken);
