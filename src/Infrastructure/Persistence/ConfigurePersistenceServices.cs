@@ -41,5 +41,8 @@ public static class ConfigurePersistenceServices
         services.AddScoped<GenreRepository>();
         services.AddScoped<IGenreRepository>(provider => provider.GetRequiredService<GenreRepository>());
         services.AddScoped<IGenreQueries>(provider => provider.GetRequiredService<GenreRepository>());
+        services.AddScoped<PublisherRepository>();
+        services.AddScoped<IPublisherRepository>(provider => provider.GetRequiredService<PublisherRepository>());
+        services.AddScoped<IPublisherQueries>(provider => provider.GetRequiredService<PublisherRepository>());
     }
 }
