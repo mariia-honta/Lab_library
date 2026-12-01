@@ -16,10 +16,11 @@ public class Publisher
         => (Id, Name, Country, CreatedAt, UpdatedAt) = (id, name, country, createdAt, updatedAt);
     
     public static Publisher New(PublisherId id, string name, string? country)
-    => new(id, name, country, DateTime.UtcNow, null);
+    => new(id, name,NormalizeCountry(country), DateTime.UtcNow, null);
     
     public void UpdateDetails(string name, string? country) 
-        => (Name,Country,UpdatedAt) = (name,country ,DateTime.UtcNow);
-
-
+        => (Name,Country,UpdatedAt) = (name,NormalizeCountry(country) ,DateTime.UtcNow);
+    
+    private static string? NormalizeCountry(string? country)
+        => string.IsNullOrWhiteSpace(country) ? null : country.Trim();
 }
