@@ -53,3 +53,13 @@ public record CreateBookDto(
     IReadOnlyList<Guid> GenreIds,
     IReadOnlyList<Guid> AuthorIds,
     PrintDetailsDto? PrintDetails);
+    
+public record UpdateBookDto(
+    Guid Id,
+    string Title,
+    string Description,
+    int CopiesCount,
+    Guid PublisherId,
+    IReadOnlyList<Guid> GenreIds,
+    IReadOnlyList<Guid> AuthorIds,
+    PrintDetailsDto? PrintDetails);

@@ -51,4 +51,38 @@ public class BooksController(ISender sender, IBookQueries bookQueries) : Control
             b => CreatedAtAction(nameof(GetBook), new { id = b.Id.Value }, BookDto.FromDomainModel(b)),
             e => e.ToObjectResult());
     }
+    
+    [HttpPut]
+    public async Task<ActionResult<BookDto>> UpdateBook(
+        [FromBody] UpdateBookDto request,
+        CancellationToken cancellationToken)
+    {
+        var command = new UpdateBookCommand
+        {
+            BookId = request.Id,
+            Title = request.Title,
+            Description = request.Description,
+            CopiesCount = request.CopiesCount,
+            PublisherId = request.PublisherId,
+            GenreIds = request.GenreIds,
+            AuthorIds = request.AuthorIds,
+            PrintDetails = request.PrintDetails?.ToDomainModel()
+        };
+
+        var result = await sender.Send(command, cancellationToken);
+
+        return result.Match<ActionResult<BookDto>>(
+            b => BookDto.FromDomainModel(b),
+            e => e.ToObjectResult());
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteBook(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await sender.Send(new DeleteBookCommand { BookId = id }, cancellationToken);
+
+        return result.Match<IActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
+    }
 }
