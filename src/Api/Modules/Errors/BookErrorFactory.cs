@@ -13,6 +13,9 @@ public static class BookErrorFactory
                 BookAlreadyExistsException => StatusCodes.Status409Conflict,
                 BookNotFoundException => StatusCodes.Status404NotFound,
                 BookUnhandledException => StatusCodes.Status500InternalServerError,
+                BookPublisherNotFoundException => StatusCodes.Status404NotFound,
+                BookGenresNotFoundException => StatusCodes.Status404NotFound,
+                BookAuthorsNotFoundException => StatusCodes.Status404NotFound,
                 _ => throw new NotImplementedException("Book error handler is not implemented.")
             }
         };
