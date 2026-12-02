@@ -20,6 +20,7 @@ public record BookDto(
     PublisherDto? Publisher,
     IReadOnlyList<GenreDto> Genres,
     IReadOnlyList<AuthorDto> Authors,
+    IReadOnlyList<BookCoverDto> Covers,
     PrintDetailsDto PrintDetails,
     DateTime CreatedAt,
     DateTime? UpdatedAt)
@@ -39,6 +40,10 @@ public record BookDto(
             book.BookAuthors
                 .Where(x => x.Author is not null)
                 .Select(x => AuthorDto.FromDomainModel(x.Author!))
+                .ToList(),
+            book.Covers
+                .OrderByDescending(x => x.UploadedAt)
+                .Select(BookCoverDto.FromDomainModel)
                 .ToList(),
             PrintDetailsDto.FromDomainModel(book.PrintDetails),
             book.CreatedAt,
@@ -63,3 +68,9 @@ public record UpdateBookDto(
     IReadOnlyList<Guid> GenreIds,
     IReadOnlyList<Guid> AuthorIds,
     PrintDetailsDto? PrintDetails);
+    
+public record BookCoverDto(Guid Id, Guid BookId, string OriginalName, DateTime UploadedAt)
+{
+    public static BookCoverDto FromDomainModel(BookCover cover)
+        => new(cover.Id.Value, cover.BookId.Value, cover.OriginalName, cover.UploadedAt);
+}

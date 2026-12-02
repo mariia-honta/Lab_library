@@ -85,4 +85,28 @@ public class BooksController(ISender sender, IBookQueries bookQueries) : Control
             _ => NoContent(),
             e => e.ToObjectResult());
     }
+    
+    [HttpPost("{id:guid}/images")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<BookCoverDto>> UploadCover(
+        Guid id,
+        IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        await using var stream = file.OpenReadStream();
+
+        var command = new UploadBookCoverCommand
+        {
+            BookId = id,
+            FileName = file.FileName,
+            FileSize = file.Length,
+            Content = stream
+        };
+
+        var result = await sender.Send(command, cancellationToken);
+
+        return result.Match<ActionResult<BookCoverDto>>(
+            c => StatusCode(StatusCodes.Status201Created, BookCoverDto.FromDomainModel(c)),
+            e => e.ToObjectResult());
+    }
 }

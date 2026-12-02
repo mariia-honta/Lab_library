@@ -52,5 +52,6 @@ public class BookRepository(ApplicationDbContext context) : IBookRepository, IBo
             .Include(x => x.Publisher)
             .Include(x => x.BookGenres).ThenInclude(x => x.Genre)
             .Include(x => x.BookAuthors).ThenInclude(x => x.Author)
+            .Include(x => x.Covers)
             .AsSplitQuery();
 }
