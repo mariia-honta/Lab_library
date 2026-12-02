@@ -37,7 +37,6 @@ public class BookRepository(ApplicationDbContext context) : IBookRepository, IBo
 
     public async Task<Book> Update(Book book, CancellationToken cancellationToken)
     {
-        context.Books.Update(book);
         await context.SaveChangesAsync(cancellationToken);
         return book;
     }
