@@ -50,5 +50,7 @@ public static class ConfigurePersistenceServices
         services.AddScoped<AuthorRepository>();
         services.AddScoped<IAuthorRepository>(provider => provider.GetRequiredService<AuthorRepository>());
         services.AddScoped<IAuthorQueries>(provider => provider.GetRequiredService<AuthorRepository>());
+        
+        services.AddScoped<IBookCoverRepository, BookCoverRepository>();
     }
 }
