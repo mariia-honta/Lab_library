@@ -10,6 +10,8 @@ public abstract class BaseIntegrationTest : IClassFixture<IntegrationTestWebFact
 {
     protected readonly ApplicationDbContext Context;
     protected readonly HttpClient Client;
+    protected readonly TestNotificationService NotificationService;
+    protected readonly TestFileStorage FileStorage;
 
     protected BaseIntegrationTest(IntegrationTestWebFactory factory)
     {
@@ -23,5 +25,23 @@ public abstract class BaseIntegrationTest : IClassFixture<IntegrationTestWebFact
             });
 
         Client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(scheme: "TestScheme");
+
+        NotificationService = factory.NotificationService;
+        FileStorage = factory.FileStorage;
+    }
+
+    protected async Task ClearDatabase()
+    {
+        Context.Books.RemoveRange(Context.Books);
+        await Context.SaveChangesAsync();
+
+        Context.Genres.RemoveRange(Context.Genres);
+        Context.Authors.RemoveRange(Context.Authors);
+        Context.Publishers.RemoveRange(Context.Publishers);
+        await Context.SaveChangesAsync();
+
+        Context.ChangeTracker.Clear();
+        NotificationService.Clear();
+        FileStorage.Clear();
     }
 }
